@@ -1,0 +1,26 @@
+---
+description: Enforce human-crafted, anti-slop web design standards (typography, tinted tokens, asymmetric layouts, and copy discipline) whenever editing UI files.
+globs:
+  - "**/*.html"
+  - "**/*.css"
+  - "**/*.scss"
+  - "**/*.jsx"
+  - "**/*.tsx"
+  - "**/*.vue"
+  - "**/*.svelte"
+  - "**/*.astro"
+alwaysApply: false
+---
+
+# Unprompted — Anti-Slop Web Design Rule
+
+1. **Commit Before Coding**: Choose a clear aesthetic direction (warm editorial paper light or architectural obsidian dark), 90% tinted neutrals + 10% single accent, and a contrasting font pairing (`--font-display`, `--font-sans`, `--font-mono`).
+2. **Zero AI Visual Slop**:
+   - Never use `from-indigo-*`, `via-purple-*`, `to-pink-*`, `#6366f1`, `#8b5cf6`, rainbow `bg-clip-text text-transparent`, or `blur-3xl rounded-full` glow orbs.
+   - Never default to `[✨ Sparkle Pill] + [Centered H1] + [3 Equal Rounded-2xl Shadow Cards]`. Prefer asymmetric `7fr/5fr` splits, `1px` shared-hairline matrices, and ledger rows.
+3. **Optical Typography & Motion**:
+   - Apply `tracking-tight` / `tracking-tighter` (`-0.025em` to `-0.04em`) and tight leading (`1.0–1.1`) on large headings (`text-4xl+`).
+   - Cap prose at `65ch` (`max-w-prose`) and apply `tabular-nums` on numbers, prices, and tables.
+   - Never use `transition-all` or `hover:scale-105` on cards; transition explicit properties and respect `prefers-reduced-motion`.
+4. **Authentic Copy**: Never output *"Supercharge"*, *"Unlock the power"*, *"Seamlessly"*, *"Revolutionize"*, *"Next-generation"*, emoji bullets (`✨`, `🚀`, `⚡`, `🔥`), or `Lorem ipsum` / `Acme Corp`.
+5. **Audit**: If `.agents/skills/unprompted/scripts/slop-audit.mjs` exists, run it via Node on changed UI files and fix every diagnostic.

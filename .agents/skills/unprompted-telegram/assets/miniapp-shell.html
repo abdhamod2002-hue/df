@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Studio booking</title>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color);
+      --text: var(--tg-theme-text-color);
+      --hint: var(--tg-theme-hint-color);
+      --button: var(--tg-theme-button-color);
+      --button-text: var(--tg-theme-button-text-color);
+      --section: var(--tg-theme-section-bg-color);
+      --destructive: var(--tg-theme-destructive-text-color);
+      --hairline: var(--tg-theme-section-separator-color);
+      color-scheme: light dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    }
+    main { padding: 20px 16px 0; }
+    header { padding: 20px 16px 8px; }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+    .hint { margin: 4px 0 0; color: var(--hint); font-size: 14px; }
+    .slots { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+    .slot {
+      width: 100%;
+      text-align: left;
+      background: var(--section);
+      color: var(--text);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font: inherit;
+    }
+    .slot[aria-pressed="true"] { outline: 2px solid var(--button); outline-offset: 2px; }
+    .slot strong { display: block; font-size: 16px; }
+    .slot span { color: var(--hint); font-size: 14px; }
+    .state { display: none; padding: 24px 16px; color: var(--hint); text-align: center; }
+    .state[data-active="true"] { display: block; }
+    .error { color: var(--destructive); }
+    .skeleton { height: 64px; border-radius: 12px; background: var(--section); opacity: 0.6; }
+    .skeleton + .skeleton { margin-top: 10px; }
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Studio room</h1>
+    <p class="hint">Pick a slot, then confirm the deposit. Held for ten minutes.</p>
+  </header>
+
+  <main>
+    <div class="state" id="loading" data-active="true">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </div>
+    <div class="state" id="empty">
+      No slots left today. Check tomorrow after 08:00.
+    </div>
+    <div class="state error" id="error" role="alert">
+      Slots did not load. Check the connection and retry from the bot menu.
+    </div>
+    <ul class="slots" id="slots" hidden></ul>
+  </main>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    const slots = document.getElementById("slots");
+    const states = {
+      loading: document.getElementById("loading"),
+      empty: document.getElementById("empty"),
+      error: document.getElementById("error")
+    };
+    let busy = false;
+
+    function show(name) {
+      for (const [key, node] of Object.entries(states)) {
+        node.dataset.active = String(key === name);
+      }
+      slots.hidden = name !== "ready";
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      for (const [key, value] of Object.entries(tg.themeParams || {})) {
+        root.style.setProperty(`--tg-theme-${key.replaceAll("_", "-")}`, value);
+      }
+    }
+
+    function render(list) {
+      slots.replaceChildren();
+      for (const slot of list) {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "slot";
+        button.setAttribute("aria-pressed", "false");
+        button.innerHTML = "";
+        const title = document.createElement("strong");
+        title.textContent = slot.label;
+        const price = document.createElement("span");
+        price.textContent = `${slot.price} Stars`;
+        button.append(title, price);
+        button.addEventListener("click", () => {
+          for (const peer of slots.querySelectorAll(".slot")) {
+            peer.setAttribute("aria-pressed", "false");
+          }
+          button.setAttribute("aria-pressed", "true");
+          selected = slot;
+          tg.MainButton.setText(`Confirm ${slot.price} Stars`);
+          tg.MainButton.show();
+          tg.HapticFeedback.selectionChanged();
+        });
+        item.append(button);
+        slots.append(item);
+      }
+      show(list.length === 0 ? "empty" : "ready");
+    }
+
+    let selected = null;
+
+    async function submit() {
+      if (!selected || busy) return;
+      busy = true;
+      tg.MainButton.disable();
+      tg.MainButton.showProgress();
+      try {
+        const response = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ slot: selected.id, initData: tg.initData })
+        });
+        if (!response.ok) throw new Error("checkout failed");
+        tg.HapticFeedback.notificationOccurred("success");
+        tg.close();
+      } catch {
+        tg.HapticFeedback.notificationOccurred("error");
+        show("error");
+      } finally {
+        tg.MainButton.hideProgress();
+        tg.MainButton.enable();
+        busy = false;
+      }
+    }
+
+    async function boot() {
+      tg.ready();
+      tg.expand();
+      applyTheme();
+      tg.onEvent("themeChanged", applyTheme);
+      tg.BackButton.onClick(() => history.back());
+      tg.MainButton.onClick(submit);
+      show("loading");
+      try {
+        const response = await fetch("/api/slots");
+        if (!response.ok) throw new Error("slots failed");
+        render(await response.json());
+      } catch {
+        show("error");
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>

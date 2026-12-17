@@ -1,0 +1,189 @@
+/* Books (/books, /books/[slug]) and videos (/videos): the same photographed opening as the audio
+   and about pages — photo, title, one large search, three facts, and the collection's own object
+   on the far side (covers for books, the newest recording for videos). The shelf follows on paper. */
+@layer components {
+  .col-hero { position: relative; isolation: isolate; overflow: hidden; padding: 132px 0 clamp(56px, 6vw, 88px); background: var(--surface-deep); color: var(--text-on-dark); }
+  .col-hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; animation: col-settle .4s var(--ease-editorial) both; }
+  .col-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to left, rgb(var(--shade-rgb, 12 11 9) / .9) 32%, rgb(var(--shade-rgb, 12 11 9) / .55)), linear-gradient(to top, var(--surface-deep), transparent 50%); }
+  .col-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: clamp(32px, 5vw, 96px); align-items: center; }
+  .col-hero-copy > p { max-width: 52ch; margin: 18px 0 0; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.9; color: var(--text-on-dark-muted); }
+
+  /* One large search, glass on the photograph */
+  .col-ask {
+    display: flex; align-items: center; gap: 12px; width: min(100%, 620px); height: 64px; margin-top: 32px; padding-inline: 22px 10px;
+    border-radius: 999px; border: 1px solid rgb(var(--ivory-rgb) / .2); background: rgb(var(--ivory-rgb) / .1);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); transition: border-color var(--dur-fast) var(--ease-editorial), background-color var(--dur-fast) var(--ease-editorial), box-shadow var(--dur-fast) var(--ease-editorial);
+  }
+  .col-ask:focus-within { border-color: var(--accent); background: rgb(var(--ivory-rgb) / .14); box-shadow: 0 0 0 4px rgb(var(--gold-rgb) / .18); }
+  .col-ask > svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
+  .col-ask input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--text-on-dark); font: 400 18px/1 var(--font-body); outline: none; }
+  .col-ask input::placeholder { color: rgb(var(--ivory-rgb) / .62); }
+  .col-ask input::-webkit-search-cancel-button { display: none; }
+  .col-ask-clear { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; color: var(--text-on-dark); background: rgb(var(--ivory-rgb) / .1); }
+  .col-ask-clear svg { width: 16px; height: 16px; }
+  .col-ask-go { display: inline-flex; align-items: center; gap: 6px; height: 44px; flex: none; padding-inline: 18px; border-radius: 999px; background: var(--accent); color: var(--ink); font-size: var(--text-sm); font-weight: 600; transition: background-color var(--dur-fast) var(--ease-editorial), transform var(--dur-instant) var(--ease-editorial); }
+  .col-ask-go svg { width: 16px; height: 16px; }
+  .col-ask-go:active { transform: scale(.97); }
+  .col-ask-go:focus-visible, .col-ask-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .col-ask-hint { margin: 12px 0 0; min-height: 1.6em; font-size: var(--text-sm); color: var(--text-on-dark-muted); }
+  .col-ask-hint button { color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+  .col-facts { display: flex; flex-wrap: wrap; margin: 32px 0 0; border-top: 1px solid rgb(var(--ivory-rgb) / .16); }
+  .col-facts div { display: flex; flex-direction: column; gap: 4px; padding: 18px 0 0; padding-inline-end: 28px; }
+  .col-facts div + div { padding-inline-start: 28px; border-inline-start: 1px solid rgb(var(--ivory-rgb) / .12); }
+  .col-facts dd { margin: 0; font: 600 clamp(24px, 2.2vw, 32px)/1.2 var(--font-display); color: var(--text-on-dark); font-variant-numeric: tabular-nums; }
+  .col-facts dt { font-size: var(--text-sm); color: var(--text-on-dark-muted); }
+
+  /* Books: the three best-known covers, fanned on the photograph */
+  .bk-fan { position: relative; height: clamp(380px, 34vw, 480px); }
+  .bk-fan a { position: absolute; top: 50%; inset-inline-start: 50%; width: clamp(180px, 15.5vw, 236px); border-radius: 18px; outline-offset: 6px; transition: transform .5s var(--ease-out); }
+  .bk-fan a:focus-visible { outline: 2px solid var(--accent); }
+  .bk-fan a:nth-child(1) { z-index: 3; transform: translate(50%, -50%); }
+  .bk-fan a:nth-child(2) { z-index: 2; transform: translate(-2%, -46%) rotate(7deg); }
+  .bk-fan a:nth-child(3) { z-index: 1; transform: translate(102%, -46%) rotate(-7deg); }
+  .bk-fan .book-stage { box-shadow: 0 34px 60px -28px rgb(0 0 0 / .75), 0 0 0 1px rgb(var(--ivory-rgb) / .08); background: var(--paper-warm); }
+  .bk-fan-label { position: absolute; inset-inline: 0; bottom: -6px; text-align: center; font-size: var(--text-sm); color: var(--text-on-dark-muted); }
+
+  /* Shelf (shared by both pages) */
+  .col-room { padding-top: clamp(32px, 4vw, 48px); }
+  .col-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .col-bar .store-status { margin: 0; flex: 1; }
+  .col-query { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding-inline: 14px 6px; border-radius: 999px; background: var(--surface-base); color: var(--text-on-dark); font-size: var(--text-sm); }
+  .col-query button { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: inherit; background: rgb(var(--ivory-rgb) / .12); }
+  .col-query svg { width: 12px; height: 12px; }
+
+  /* Videos: the newest recording, ready to play */
+  .vl-feature { display: grid; gap: 16px; width: 100%; padding: 14px 14px 22px; border-radius: 28px; border: 1px solid rgb(var(--ivory-rgb) / .14); background: rgb(var(--shade-rgb, 12 11 9) / .5); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); color: var(--text-on-dark); text-align: start; transition: border-color var(--dur-fast) var(--ease-editorial); }
+  .vl-feature-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #000; }
+  .vl-feature-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+  .vl-feature-play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: var(--ink); box-shadow: 0 16px 40px -12px rgb(0 0 0 / .6); transition: transform var(--dur-medium) var(--ease-out); }
+  .vl-feature-play svg { width: 28px; height: 28px; }
+  .vl-feature-copy { display: grid; gap: 6px; padding-inline: 8px; }
+  .vl-feature-kicker { font-size: var(--text-sm); font-weight: 600; color: var(--accent); }
+  .vl-feature-title { font: 600 clamp(20px, 1.7vw, 26px)/1.45 var(--font-display); text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .vl-feature-meta { font-size: var(--text-sm); color: var(--text-on-dark-muted); }
+  .vl-feature:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .vl-feature:active .vl-feature-play { transform: scale(.94); }
+
+  /* A single book: its own cover, blurred, lights the opening */
+  .bkd-hero { padding-bottom: clamp(56px, 6vw, 96px); }
+  .bkd-glow { position: absolute; inset: -10%; z-index: -2; width: 120%; height: 120%; object-fit: cover; filter: blur(70px) saturate(1.3); opacity: .45; transform: scale(1.1); }
+  .bkd-hero::before { background: linear-gradient(to top, var(--surface-deep), rgb(var(--shade-rgb, 12 11 9) / .72) 60%, rgb(var(--shade-rgb, 12 11 9) / .85)); }
+  .bkd-hero .store-back { margin-bottom: 16px; background: rgb(var(--ivory-rgb) / .08); border-color: rgb(var(--ivory-rgb) / .22); color: var(--text-on-dark); }
+  @media (hover: hover) and (pointer: fine) { .bkd-hero .store-back:hover { border-color: rgb(var(--ivory-rgb) / .5); } }
+  .bkd-grid { display: grid; grid-template-columns: minmax(260px, 420px) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: center; margin-top: 28px; }
+  .bkd-cover .book-stage { box-shadow: 0 40px 80px -36px rgb(0 0 0 / .8), 0 0 0 1px rgb(var(--ivory-rgb) / .08); }
+  .bkd-copy { max-width: 64ch; }
+  .bkd-byline { margin: 0; font-size: var(--text-base); font-weight: 600; color: var(--accent); }
+  .bkd-copy .bkd-desc { margin: 22px 0 0; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.95; color: var(--text-on-dark-muted); text-wrap: pretty; }
+  .bkd-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .bkd-actions .store-btn[data-variant="secondary"] { border-color: rgb(var(--ivory-rgb) / .24); color: var(--text-on-dark); }
+  .bkd-actions .store-btn:focus-visible { outline-color: var(--accent); }
+  .bkd-hint { margin: 12px 0 0; font-size: var(--text-sm); line-height: 1.7; color: var(--text-on-dark-muted); }
+  .bkd-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; margin: 36px 0 0; border-top: 1px solid rgb(var(--ivory-rgb) / .16); }
+  .bkd-facts div { padding: 16px 0 0; padding-inline-end: 20px; }
+  .bkd-facts dt { font-size: var(--text-xs); color: var(--text-on-dark-muted); }
+  .bkd-facts dd { margin: 4px 0 0; font-size: var(--text-base); font-weight: 500; color: var(--text-on-dark); }
+  .bkd-facts a { color: var(--accent); text-underline-offset: 4px; }
+  .bkd-room { padding-top: 8px; }
+  .bkd-room .book-fatwas:first-child, .bkd-room .book-related:first-child { margin-top: clamp(40px, 4vw, 64px); }
+  .bkd-room .book-fatwas a { transition: border-color var(--dur-fast) var(--ease-editorial), transform var(--dur-fast) var(--ease-out); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .col-ask-go:hover { background: var(--gold-hover); }
+    .col-ask-clear:hover { background: rgb(var(--ivory-rgb) / .2); }
+    .bk-fan:hover a:nth-child(1) { transform: translate(50%, -53%); }
+    .bk-fan:hover a:nth-child(2) { transform: translate(-12%, -46%) rotate(10deg); }
+    .bk-fan:hover a:nth-child(3) { transform: translate(112%, -46%) rotate(-10deg); }
+    .bk-fan a:hover { z-index: 4; }
+    .vl-feature:hover { border-color: rgb(var(--ivory-rgb) / .3); }
+    .vl-feature:hover .vl-feature-thumb img { transform: scale(1.03); }
+    .vl-feature:hover .vl-feature-play { transform: scale(1.06); }
+    .bkd-actions .store-btn[data-variant="secondary"]:hover { border-color: rgb(var(--ivory-rgb) / .5); background: rgb(var(--ivory-rgb) / .06); }
+    .bkd-room .book-fatwas a:hover { transform: translateY(-2px); }
+    .col-query button:hover { background: rgb(var(--ivory-rgb) / .22); }
+  }
+
+  @keyframes col-settle { from { opacity: 0; } }
+
+  @media (max-width: 1023px) {
+    .col-hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .bk-fan { height: 340px; max-width: 560px; width: 100%; margin-inline: auto; }
+    .bk-fan a { width: 168px; }
+    .vl-feature { max-width: 620px; }
+    .bkd-grid { grid-template-columns: minmax(0, 1fr); }
+    .bkd-cover { width: min(100%, 360px); }
+  }
+  @media (max-width: 767px) {
+    .col-hero { padding: 104px 0 44px; }
+    .col-ask { height: 56px; margin-top: 24px; padding-inline: 18px 6px; }
+    .col-ask input { font-size: var(--text-base); }
+    .col-ask-go { padding-inline: 14px; }
+    .col-ask-go span { display: none; }
+    .col-facts div { padding-inline-end: 16px; }
+    .col-facts div + div { padding-inline-start: 16px; }
+    .bk-fan { height: 260px; }
+    .bk-fan a { width: 128px; border-radius: 12px; }
+    .bk-fan .book-stage { padding: 10px; border-radius: 12px; }
+    .vl-feature { padding: 10px 10px 18px; border-radius: 22px; }
+    .vl-feature-thumb { border-radius: 14px; }
+    .vl-feature-play { width: 60px; height: 60px; }
+    .bkd-cover { width: min(78%, 300px); margin-inline: auto; }
+    .bkd-copy { text-align: start; }
+    .bkd-actions .store-btn { flex: 1 1 auto; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .col-hero-photo { animation: none; }
+    .bk-fan a, .vl-feature-thumb img { transition: none; }
+  }
+}
+
+/* Unlayered, like the other page titles: the global h1 rule is unlayered. */
+.col-hero h1 { margin: 16px 0 0; font: 600 clamp(44px, 5.4vw, 80px)/1.15 var(--font-display); color: var(--text-on-dark); text-shadow: none; }
+.bkd-hero h1 { margin: 12px 0 0; font-size: clamp(36px, 4vw, 64px); line-height: 1.25; text-wrap: balance; }
+@layer components {
+  .col-bar { margin: 0 0 28px; }
+  .col-room .store-mobile-cats { margin-top: 0; margin-bottom: 18px; }
+  .vl-room .vlib-cats { margin: 0 0 18px; }
+}
+@layer components {
+  /* Chips in a scrolling row keep their width; without this the count spills outside the pill. */
+  .vlib-cats .store-chip, .store-mobile-cats .store-chip { flex: none; }
+  /* The fan shows the covers themselves, not their paper stages. */
+  .bk-fan .book-stage { aspect-ratio: auto; padding: 0; background: transparent; box-shadow: none; border-radius: 6px; overflow: visible; }
+  .bk-fan .book-photo { width: 100%; max-height: none; border-radius: 6px; box-shadow: 0 0 0 1px rgb(var(--ivory-rgb) / .1), 0 40px 70px -26px rgb(0 0 0 / .85); }
+  .bkd-glow { opacity: .85; filter: blur(60px) saturate(1.5) brightness(.9); }
+  .bkd-hero::before { background: radial-gradient(70% 90% at 80% 45%, transparent, rgb(var(--shade-rgb, 12 11 9) / .55) 70%), linear-gradient(to top, var(--surface-deep), rgb(var(--shade-rgb, 12 11 9) / .35) 45%, rgb(var(--shade-rgb, 12 11 9) / .6)); }
+}
+
+/* While a YouTube thumbnail is still on its way (or never arrives), the frame is a warm local surface
+   with the archive's mark, not a black hole. The image simply covers it once loaded. */
+@layer components {
+  .vl-feature-thumb, .vlib-thumb {
+    background:
+      url("/images/logo.webp") center / 22% auto no-repeat,
+      radial-gradient(120% 90% at 80% 10%, rgb(var(--gold-rgb) / .14), transparent 60%),
+      linear-gradient(160deg, #1d1a15, #110f0c);
+  }
+  .vl-feature-thumb img, .vlib-thumb img { position: relative; }
+}
+
+/* Phones: who wrote it and what it is called come first; the cover follows, smaller, then the
+   description and the actions. (/books: the cover fan is skipped so the search, filters and the
+   catalogue sit right under the title.) */
+@layer components {
+  @media (max-width: 767px) {
+    .bkd-grid { gap: 0; }
+    .bkd-copy { display: contents; }
+    .bkd-byline { order: 1; }
+    .bkd-grid h1 { order: 2; }
+    .bkd-cover { order: 3; width: min(56%, 220px); margin: 20px auto 8px; }
+    .bkd-desc { order: 4; } .bkd-actions { order: 5; } .bkd-hint { order: 6; } .bkd-facts { order: 7; }
+    .bk-fan { display: none; }
+  }
+}
+
+/* Round 6 · break-ui: the echoed search («…») must never widen the page. A pasted link or a long
+   word with no spaces used to push /books, /videos and /audio 600px past a phone's screen. */
+.col-query { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.store-empty, .store-empty p { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }

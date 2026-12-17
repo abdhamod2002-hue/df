@@ -1,0 +1,318 @@
+/* One measured system for every section (loaded last).
+   Audit 2026-12-09 found 6 button heights (38–48), 3 weights, radii 6/10/16/23/24 and
+   two title sizes. Everything below snaps to: controls 44px pill · chips 40px ·
+   panels 24px · cards/frames 24px · rows 12px · titles var(--text-h2)/600. */
+@layer components {
+  :root {
+    --control-h: 44px;
+    --control-pad: 20px;
+    --control-font: 15px;
+    --chip-h: 40px;
+    --radius-panel: 24px;
+    --radius-row: 12px;
+  }
+
+  /* Pill controls — same height, padding, type everywhere */
+  .question-submit,
+  #about .about-control,
+  #library .library-search-trigger,
+  #library .library-details-button,
+  #fatwas .fatwa-submit,
+  #audio .media-search-trigger,
+  #audio .media-all,
+  #video .video-browse-all,
+  #video .video-youtube-btn,
+  #video .video-stage-play-cta,
+  #video .video-stage-expand,
+  #video .video-stage-yt {
+    height: var(--control-h);
+    min-height: var(--control-h);
+    padding-inline: var(--control-pad);
+    border-radius: 999px;
+    font-size: var(--control-font);
+    font-weight: 500;
+    line-height: 1;
+  }
+  /* Filled (gold) actions carry the weight */
+  .question-submit,
+  #fatwas .fatwa-submit,
+  #library .library-details-button,
+  #video .video-stage-play-cta { font-weight: 600; }
+
+  /* Filter chips */
+  #video .video-chip { height: var(--chip-h); min-height: var(--chip-h); padding-inline: 16px; font-size: var(--control-font); }
+  .question-chip-pill { height: 36px; padding-inline: 16px; }
+
+  /* Native select matches the pills */
+  #audio select { height: var(--control-h); border-radius: 999px; padding-inline: 14px; font-size: 14px; }
+
+  /* Panels and frames: one large radius */
+  #audio .audio-feature,
+  #audio .audio-index,
+  #digital-index .digital-index-stage,
+  #contact .contact-frame { border-radius: var(--radius-panel); }
+  #contact .contact-launch { border-radius: 16px; }
+
+  /* Section titles: one size, one weight */
+  #contact .contact-stage-copy h2 { font-size: var(--text-h2); font-weight: 600; line-height: 1.25; }
+
+  /* Section rhythm: the reading room uses the shared pad, plus its sheet inset */
+  #fatwas { padding-block: calc(var(--section-pad) + 16px); }
+
+  @media (max-width: 767px) {
+    #video .video-stage-expand,
+    #video .video-stage-yt { height: var(--control-h); min-height: var(--control-h); }
+    #contact .contact-frame { border-radius: 20px; }
+  }
+}
+
+/* DESIGN.md: no hairline bridges — the library's gold rule is retired */
+@layer components {
+  #library .library-rule { display: none; }
+}
+
+/* Type & rhythm pass: one lead size, one title→lead gap, one header→content gap */
+@layer components {
+  :root {
+    --lead-size: var(--text-lg);      /* 18 → 21px */
+    --gap-title-lead: 12px;
+    --gap-head-content: 32px;
+    --feature-title: clamp(28px, 2.4vw, 36px);
+  }
+  #library .library-subtitle,
+  #fatwas .fatwa-lead,
+  #audio .audio-heading p,
+  #video .video-subtitle,
+  #digital-index .digital-index-lead,
+  #contact .contact-stage-copy p { font-size: var(--lead-size); line-height: 1.6; font-weight: 400; }
+
+  #library .library-heading h2,
+  #fatwas .fatwas-hero h2,
+  #audio .audio-heading h2,
+  #video .video-header h2 { margin-bottom: 0; }
+  #library .library-subtitle,
+  #fatwas .fatwa-lead,
+  #audio .audio-heading p,
+  #video .video-subtitle,
+  #contact .contact-stage-copy p { margin-top: var(--gap-title-lead); }
+
+  #library .library-tools,
+  #audio .audio-layout,
+  #video .video-controls { margin-top: var(--gap-head-content); }
+  #library .library-heading,
+  #audio .audio-heading,
+  #video .video-header { margin-bottom: 0; }
+
+  #audio .audio-feature h3,
+  #video .video-stage-title { font-size: var(--feature-title); line-height: 1.25; }
+
+  @media (max-width: 767px) {
+    :root { --gap-head-content: 24px; }
+    #digital-index .digital-index-lead { margin-top: var(--gap-title-lead); }
+  }
+}
+
+/* Phone pass (390px audit) */
+@layer components {
+  main h2, #audio .audio-feature h3, #video .video-stage-title, .fatwa-card h3 { text-wrap: balance; }
+
+  @media (max-width: 767px) {
+    :root { --feature-title: 24px; }
+
+    /* Video stage actions: play full width, the two secondary actions side by side on one line each */
+    #video .video-stage-expand,
+    #video .video-stage-yt {
+      padding-inline: 12px;
+      gap: 6px;
+      font-size: 14px;
+      white-space: nowrap;
+      justify-content: center;
+    }
+    #video .video-stage-play-cta { width: 100%; justify-content: center; }
+
+    /* Contact statement: same title scale as every section, balanced lines */
+    #contact .contact-stage-copy h2 { font-size: var(--text-h2-mobile); line-height: 1.3; }
+    #contact .contact-stage-copy p { font-size: 16px; }
+
+    /* Leads on phones: one size */
+    #library .library-subtitle,
+    #fatwas .fatwa-lead,
+    #audio .audio-heading p,
+    #video .video-subtitle,
+    #digital-index .digital-index-lead { font-size: 16px; line-height: 1.65; }
+
+    /* Audio heading pills: equal halves */
+    #audio .media-heading-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    #audio .media-heading-actions > * { justify-content: center; padding-inline: 12px; white-space: nowrap; }
+  }
+}
+@layer components {
+  @media (max-width: 767px) {
+    #contact .contact-stage-copy { max-width: none; width: auto; }
+    #contact .contact-stage-copy h2 { max-width: none; }
+  }
+}
+@layer components {
+  @media (max-width: 767px) {
+    #contact .contact-stage-copy h2 { text-wrap: wrap; }
+    #contact .contact-stage-copy h2 > span { display: block; }
+  }
+}
+@layer components {
+  @media (max-width: 767px) {
+    #contact .contact-stage-copy h2 { font-size: clamp(28px, 8.2vw, 34px); }
+  }
+}
+
+/* Remaining sections, phone */
+@layer components {
+  @media (max-width: 767px) {
+    /* About: title and story first, like every other section, then the film */
+    #about .about-stage { grid-template-areas: "copy" "media"; row-gap: var(--gap-head-content); }
+
+    /* Fatwas search: the full placeholder fits the field */
+    #fatwas .fatwa-search input { font-size: 16px; text-overflow: ellipsis; }
+    #fatwas .fatwa-search input::placeholder { font-size: 14px; }
+  }
+}
+
+/* Tablet (768–1023): give two-panel sections room */
+@layer components {
+  @media (max-width: 1023px) {
+    #audio .audio-layout { grid-template-columns: minmax(0, 1fr); }
+    #video .video-controls .video-discovery-panel { flex-wrap: wrap; }
+    #video .video-controls .video-search-wrap { flex: 1 1 100%; max-width: none; }
+  }
+}
+
+@layer components {
+  .home-canvas #hero .question-results {
+    position: absolute;
+    inset: calc(100% + 8px) 0 auto;
+    margin: 0;
+    width: 100%;
+    max-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 30;
+  }
+  .home-canvas #hero .question-results[data-above] {
+    inset-block: auto calc(100% + 8px);
+  }
+  .home-canvas #hero .question-suggestions[inert] { visibility: hidden; }
+  .home-canvas #hero .question-bar input { font-size: max(16px, 1em); min-width: 0; }
+
+  /* Phone hero photo: the wide frame is shown at a sharp scale across the top, fading into ink where the title sits */
+  @media (max-width: 767px) {
+    .hero-photo { inset: 0 0 auto 0; height: 72svh; }
+    .entrance-photo img { object-position: 56% 38%; }
+    .photo-shade {
+      background:
+        linear-gradient(180deg, rgb(var(--ink-rgb) / .5) 0%, rgb(var(--ink-rgb) / .08) 24%, rgb(var(--ink-rgb) / .12) 48%, rgb(var(--ink-rgb) / .7) 76%, var(--ink) 100%),
+        linear-gradient(to left, rgb(var(--ink-rgb) / .4) 0%, transparent 55%);
+    }
+    .hero { background: var(--ink); }
+  }
+}
+
+/* While the hero search shows results, the hero's scroll-out fade stands down so the results stay crisp */
+@layer components {
+  .hero:has(#question-results) .hero-end-shade { opacity: 0 !important; }
+  .hero:has(#question-results) :is(.hero-copy, .hero-photo) { opacity: 1 !important; }
+}
+
+@layer components {
+  .hero:has(#question-results) .scroll-cue { visibility: hidden; }
+  .hero:has(#question-results) .hero-copy { z-index: 30; }
+}
+
+/* Section searches */
+@layer components {
+  /* Video: the suggestions list sits above the player, never under it */
+  #video .video-controls:focus-within { z-index: 40; }
+  #video .video-suggestions { background: rgb(12 11 10); border-radius: 16px; }
+  @media (max-width: 767px) {
+    /* On phones the playlist below already filters live; a second floating list only covers the player */
+    #video .video-suggestions { display: none; }
+    /* Audio: the open search takes the whole row */
+    #audio .media-heading-actions:has(.media-search[data-expanded="true"]) { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+/* Footer: second link column lines up with the first list; newsletter field is a pill like every other field */
+@layer components {
+  @media (min-width: 768px) {
+    .footer-dir-col-plain .footer-dir-list { margin-top: 36px; }
+  }
+  .footer-newsletter-bar { border-radius: 999px; padding-inline: 20px 6px; }
+}
+
+/* Audio heading on phones: actions span the text column; search open = full row */
+@layer components {
+  @media (max-width: 767px) {
+    #audio .media-heading-actions { width: 100%; }
+    #audio .media-search,
+    #audio .media-search[data-expanded="true"] { width: 100%; }
+  }
+}
+@layer components {
+  @media (max-width: 767px) {
+    #audio .media-search form { width: 100%; margin: 0; box-sizing: border-box; }
+  }
+}
+@layer components {
+  @media (max-width: 767px) {
+    #audio .media-heading-actions > .media-search { padding-inline: 0; }
+  }
+}
+
+/* Shelf modal → book page */
+@layer components {
+  .book-detail-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .book-detail-page-link {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 8px 20px; border-radius: 999px;
+    background: var(--accent); color: var(--ink); font-weight: 600; text-decoration: none; transition: background-color var(--dur-fast) var(--ease-editorial);
+  }
+  .book-detail-page-link svg { width: 17px; height: 17px; }
+  @media (hover: hover) and (pointer: fine) { .book-detail-page-link:hover { background: var(--gold-hover); } }
+}
+
+/* Library → full catalogue */
+@layer components {
+  #library .library-all-books {
+    display: inline-flex; align-items: center; gap: 6px; height: var(--control-h); padding-inline: 4px;
+    color: var(--ivory); font-size: var(--control-font); font-weight: 500; text-decoration: underline;
+    text-decoration-color: rgb(var(--gold-rgb) / .5); text-underline-offset: 6px; white-space: nowrap;
+  }
+  #library .library-all-books svg { width: 16px; height: 16px; }
+}
+
+/* Narrow phones (≤400px): the audio heading's two actions stack instead of forcing the column wider than
+   the screen, and every column in the section may shrink, so nothing is pushed past the edge. */
+@layer components {
+  @media (max-width: 400px) {
+    #audio .media-heading-actions { grid-template-columns: minmax(0, 1fr); }
+    #audio .media-heading-actions > * { white-space: normal; }
+  }
+  #audio :is(.media-heading, .audio-layout, .audio-feature, .audio-feature-intro, .audio-feature-copy, .audio-player, .audio-index) { min-width: 0; }
+}
+
+/* The pre-cut phone strip (index.tsx) already starts near the chandelier: the same framing as 56% of the wide photo. */
+@layer components {
+  @media (max-width: 767px) and (max-aspect-ratio: 8/15) { .entrance-photo img { object-position: 29% 38%; } }
+}
+
+@layer components {
+  #hero-title:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 4px; }
+
+  :is(.footer-privacy-trigger, .fatwas-all) { position: relative; }
+  :is(.footer-privacy-trigger, .fatwas-all)::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}

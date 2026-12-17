@@ -1,0 +1,172 @@
+/* Contact page (/contact). Same intro band and reading room as the other archive pages:
+   the homepage contact photograph with the direct channels, beside the form; then the official accounts. */
+@layer components {
+  .cx-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: stretch; }
+
+  /* The homepage contact photograph carries over, so the page reads as that section opened up. */
+  .cx-aside {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 100%;
+    padding: clamp(28px, 3vw, 44px); border-radius: 24px; overflow: hidden; background: var(--surface-deep); color: var(--text-on-dark); isolation: isolate;
+  }
+  .cx-aside-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; z-index: -2; }
+  .cx-aside-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(11 10 9 / .78) 0%, rgb(11 10 9 / .35) 42%, rgb(11 10 9 / .55) 64%, rgb(11 10 9 / .92) 100%); }
+  .cx-aside-copy h2 { margin: 0; font: 600 clamp(26px, 2.4vw, 36px)/1.45 var(--font-display); text-wrap: balance; }
+  .cx-aside-copy p { margin: 14px 0 0; max-width: 40ch; font-size: var(--text-base); line-height: 1.8; color: var(--text-on-dark-soft, rgb(242 241 237 / .86)); }
+  .cx-channels { display: grid; gap: 0; margin: 0; border-top: 1px solid rgb(var(--ivory-rgb) / .18); }
+  .cx-channels div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgb(var(--ivory-rgb) / .18); }
+  .cx-channels dt { font-size: var(--text-sm); color: var(--text-on-dark-muted); }
+  .cx-channels dd { margin: 0; font-size: var(--text-base); font-weight: 500; text-align: end; }
+  .cx-channels a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--dur-medium) var(--ease-editorial); }
+  .cx-channels a:is(:focus-visible) { background-size: 100% 1px; }
+@media (hover: hover) and (pointer: fine) { .cx-channels a:hover { background-size: 100% 1px; } }
+
+  .cx-form-col { display: grid; }
+  .cx-form, .cx-done { display: grid; grid-template-rows: 1fr auto; gap: 14px; }
+  .cx-card { padding: 28px 28px 12px; border-radius: 24px; background: #fcfbf8; border: 1px solid rgb(var(--ink-rgb) / .06); }
+  .cx-to { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; font-size: var(--text-base); color: var(--text-on-paper-soft); }
+  .cx-to-chip { padding: 8px 16px; border-radius: 10px; background: rgb(var(--ink-rgb) / .08); color: var(--text-on-paper); font-weight: 500; }
+
+  /* Fields: the label sits in the line like a placeholder, leaves when you type, and the rule darkens on focus. */
+  .cx-field { position: relative; padding-top: 18px; border-bottom: 1px solid rgb(var(--ink-rgb) / .22); transition: border-color var(--dur-fast) var(--ease-editorial); }
+  .cx-field + .cx-field, .cx-kinds + .cx-field { margin-top: 10px; }
+  .cx-field input, .cx-field textarea {
+    display: block; width: 100%; min-height: 56px; padding: 14px 0; border: 0; background: transparent; outline: none;
+    color: var(--text-on-paper); font: 400 18px/1.6 var(--font-body);
+  }
+  .cx-field input[dir="ltr"] { text-align: right; }
+  .cx-field textarea { min-height: 150px; resize: none; padding-bottom: 32px; }
+  .cx-field label {
+    position: absolute; inset-inline-start: 0; top: 32px; font-size: var(--text-base); color: var(--text-on-paper-muted); pointer-events: none;
+    transition: opacity var(--dur-instant) var(--ease-editorial), transform var(--dur-fast) var(--ease-editorial);
+  }
+  .cx-field label span { color: var(--gold-deep, #7c6520); }
+  .cx-field:focus-within { border-bottom-color: var(--text-on-paper); box-shadow: 0 1px 0 0 var(--text-on-paper); }
+  /* The name of the field rises above what was typed and stays there: it never disappears. */
+  .cx-field label { transform-origin: top right; }
+  .cx-field:focus-within label, .cx-field[data-filled="true"] label { opacity: 1; transform: translateY(-26px) scale(.8); }
+  .cx-field[data-invalid="true"] { border-bottom-color: #a3392b; }
+  .cx-error { margin: 0 0 10px; font-size: var(--text-sm); color: #a3392b; }
+  .cx-count { position: absolute; inset-inline-end: 0; bottom: 8px; font-size: var(--text-xs); color: var(--text-on-paper-muted); font-variant-numeric: tabular-nums; }
+
+  .cx-kinds { margin: 24px 0 8px; padding: 0; border: 0; min-width: 0; }
+  .cx-kinds legend { padding: 0; margin-bottom: 12px; font-size: var(--text-sm); color: var(--text-on-paper-muted); }
+  .cx-kind-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cx-kind { position: relative; cursor: pointer; }
+  .cx-kind input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .cx-kind span {
+    display: inline-flex; align-items: center; min-height: 40px; padding-inline: 16px; border-radius: 999px; border: 1px solid rgb(var(--ink-rgb) / .16);
+    font-size: var(--text-sm); color: var(--text-on-paper-soft); transition: background-color var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+  }
+  .cx-kind input:checked + span { background: var(--text-on-paper); border-color: var(--text-on-paper); color: var(--paper); }
+  .cx-kind input:focus-visible + span { outline: 2px solid var(--gold-deep, #7c6520); outline-offset: 2px; }
+  .cx-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .cx-send {
+    display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 64px; padding-inline: 28px;
+    border: 0; border-radius: 18px; background: var(--surface-base); color: var(--text-on-dark); font: 600 18px/1 var(--font-body); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-editorial), transform var(--dur-instant) var(--ease-editorial);
+  }
+  .cx-send svg { width: 22px; height: 22px; transition: transform var(--dur-fast) var(--ease-editorial); }
+  .cx-send:active { transform: scale(.99); }
+  .cx-send:disabled { opacity: .7; cursor: progress; }
+  .cx-send:focus-visible { outline: 2px solid var(--gold-deep, #7c6520); outline-offset: 3px; }
+  .cx-failure { margin: 0; padding: 12px 16px; border-radius: 12px; background: rgb(163 57 43 / .08); color: #8a2f23; font-size: var(--text-sm); }
+  .cx-done .cx-card { display: grid; align-content: center; gap: 12px; min-height: 420px; }
+  .cx-done h2 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 600; }
+  .cx-done p { margin: 0; font-size: var(--text-base); line-height: 1.8; color: var(--text-on-paper-soft); }
+  .cx-ref { font-size: var(--text-sm) !important; color: var(--text-on-paper-muted) !important; }
+
+  /* Follow tiles: quiet at rest; on hover the whole tile turns ink and the mark turns milk. */
+  .cx-follow { margin-top: clamp(56px, 6vw, 88px); }
+  .cx-follow h2 { margin: 0 0 20px; font: 600 clamp(24px, 2.2vw, 32px)/1.35 var(--font-display); }
+  .cx-follow ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .cx-tile {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 48px; min-height: 196px; padding: 24px;
+    border-radius: 18px; background: #fcfbf8; border: 1px solid rgb(var(--ink-rgb) / .06); color: var(--text-on-paper); text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
+  }
+  .cx-tile-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgb(var(--ink-rgb) / .08); color: var(--text-on-paper); transition: background-color var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial); }
+  .cx-tile-copy { display: grid; gap: 4px; }
+  .cx-tile-copy strong { font-size: var(--text-lg); font-weight: 600; }
+  .cx-tile-copy small { font-size: var(--text-sm); color: var(--text-on-paper-muted); transition: color var(--dur-fast) var(--ease-editorial); }
+  .cx-tile[data-pending="true"] { cursor: default; }
+  a.cx-tile:focus-visible { outline: 2px solid var(--gold-deep, #7c6520); outline-offset: 3px; }
+  a.cx-tile:is(:focus-visible, :active) { background: var(--surface-base); color: var(--text-on-dark); }
+  a.cx-tile:is(:focus-visible, :active) .cx-tile-icon { background: var(--paper); color: var(--text-on-paper); }
+  a.cx-tile:is(:focus-visible, :active) small { color: var(--text-on-dark-muted); }
+  @media (hover: hover) and (pointer: fine) {
+    a.cx-tile:hover { background: var(--surface-base); color: var(--text-on-dark); }
+    a.cx-tile:hover .cx-tile-icon { background: var(--paper); color: var(--text-on-paper); }
+    a.cx-tile:hover small { color: var(--text-on-dark-muted); }
+    .cx-send:hover { background: #000; }
+    .cx-send:hover svg { transform: translateX(-4px); }
+  }
+
+  @media (max-width: 1023px) {
+    .cx-stage { grid-template-columns: minmax(0, 1fr); }
+    .cx-aside { min-height: 420px; }
+    .cx-follow ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .cx-stage { gap: 10px; }
+    .cx-aside { min-height: 0; gap: 32px; padding: 24px 20px; border-radius: 20px; }
+    .cx-channels div { flex-direction: column; gap: 4px; }
+    .cx-channels dd { text-align: start; }
+    .cx-card { padding: 22px 20px 8px; border-radius: 20px; }
+    .cx-field input, .cx-field textarea { font-size: var(--text-base); }
+    .cx-follow ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .cx-tile { gap: 28px; min-height: 0; padding: 18px; }
+    .cx-tile-icon { width: 48px; height: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cx-field label, .cx-tile, .cx-tile-icon, .cx-send svg { transition: none; }
+  }
+}
+
+/* The form now opens the page on the Kaaba photograph, like the other pages' heroes:
+   words and channels on one side, the letter itself on a paper sheet on the other. */
+@layer components {
+  .cx-hero .cx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 620px); align-items: start; }
+  .cx-hero .col-hero-copy { padding-top: clamp(8px, 3vw, 48px); }
+  .cx-before {
+    display: flex; align-items: center; gap: 14px; max-width: 560px; margin-top: 28px; padding: 16px 20px; border-radius: 18px;
+    border: 1px solid rgb(var(--ivory-rgb) / .18); background: rgb(var(--ivory-rgb) / .07); color: var(--text-on-dark-muted);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: var(--text-base); line-height: 1.7; text-decoration: none; transition: border-color var(--dur-fast) var(--ease-editorial), background-color var(--dur-fast) var(--ease-editorial);
+  }
+  .cx-before strong { color: var(--accent); font-weight: 600; }
+  .cx-before svg { width: 18px; height: 18px; flex: none; color: var(--accent); transition: transform var(--dur-fast) var(--ease-out); }
+  .cx-before:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cx-hero .cx-channels { margin-top: 32px; max-width: 560px; }
+  .cx-hero .cx-channels dd { color: var(--text-on-dark); }
+
+  .cx-hero .cx-form, .cx-hero .cx-done { padding: 10px; border-radius: 30px; background: var(--paper); box-shadow: 0 40px 90px -40px rgb(0 0 0 / .8); color: var(--text-on-paper); }
+  .cx-hero .cx-card { border: 0; background: #fcfbf8; }
+  .cx-hero .cx-send { border-radius: 20px; }
+  .cx-room { padding-top: clamp(8px, 2vw, 24px); }
+  .cx-room .cx-follow { margin-top: clamp(32px, 4vw, 56px); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cx-before:hover { border-color: rgb(var(--ivory-rgb) / .36); background: rgb(var(--ivory-rgb) / .11); }
+    .cx-before:hover svg { transform: translateX(-4px); }
+  }
+  @media (max-width: 1023px) {
+    .cx-hero .cx-hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .cx-hero .cx-form-col { max-width: 680px; }
+  }
+  @media (max-width: 767px) {
+    .cx-before { font-size: var(--text-sm); padding: 14px 16px; }
+    .cx-hero .cx-form, .cx-hero .cx-done { padding: 6px; border-radius: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cx-before svg { transition: none; } }
+}
+
+@layer components {
+  .cx-jump { display: none; }
+  @media (max-width: 1023px) {
+    .cx-jump { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 14px; padding: 0 18px; border-radius: 999px;
+      background: var(--gold); color: var(--ink); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
+    .cx-jump svg { width: 16px; height: 16px; }
+    .cx-jump:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  }
+  #contact-form { scroll-margin-top: 96px; }
+}

@@ -1,0 +1,446 @@
+@layer components {
+.hero-end-shade {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  height: 12svh;
+  background: linear-gradient(transparent, var(--surface-about));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.about {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--surface-about);
+  padding-block: var(--section-pad) calc(var(--section-pad) * .75);
+}
+
+.about-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-areas: "copy media";
+  align-items: center;
+  gap: var(--space-6) var(--space-8);
+}
+
+.about[data-transitioning="true"] :is(.about-stage, .about-media, .about-framing, .about-copy) {
+  will-change: transform, opacity;
+}
+
+/* Text Column (RTL start / right) */
+.about-copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 560px;
+}
+
+.about-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.about-kicker::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--gold-line);
+  flex: none;
+}
+
+.about-heading {
+  margin-top: var(--space-2);
+  color: var(--luminous);
+  font: 600 var(--text-h2)/var(--leading-heading) var(--font-display);
+  text-wrap: balance;
+}
+.about-title-accent {
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.about-blocks {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.about-block {
+  color: var(--ivory);
+  font-size: clamp(18px, 1.25vw, 19px);
+  line-height: 1.9;
+  font-weight: 400;
+  max-width: 34em;
+}
+.about-lead {
+  font-size: clamp(19px, 1.35vw, 20px);
+  line-height: 1.85;
+  font-weight: 500;
+}
+
+.about-word {
+  color: var(--ivory);
+  opacity: .62;
+  transition: color var(--dur-fast) var(--ease-editorial);
+}
+.about-word[data-accent="true"] {
+  color: var(--gold-soft);
+  font-weight: 500;
+}
+.about-word[data-current="true"] {
+  color: var(--gold-soft);
+}
+
+.about-actions {
+  margin-top: var(--space-4);
+}
+
+.about-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 5px 18px 5px 6px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--ivory);
+  background: var(--ink-surface);
+  /* Hover eases in over ~.4s so the gold fill arrives softly instead of switching on. */
+  transition: border-color var(--dur-medium) ease, background-color var(--dur-medium) ease, color var(--dur-medium) ease, transform var(--dur-instant) var(--ease-editorial);
+}
+.about-cta:active {
+  transform: scale(.97);
+}
+.about-cta-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--gold);
+  transition: background-color var(--dur-medium) ease, color var(--dur-medium) ease, transform var(--dur-medium) ease;
+}
+.about-cta svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The biography is readable on arrival: no fade, no mask. Each block only settles 12px into place;
+   the photograph keeps the expressive entrance. */
+.about-reveal {
+  transform: translateY(12px);
+  transition: transform var(--dur-slow) var(--ease-editorial);
+  transition-delay: calc(var(--reveal-index, 0) * 60ms);
+}
+.about[data-entered="true"] .about-reveal,
+.about:focus-within .about-reveal {
+  transform: none;
+}
+
+/* Video Column (RTL end / left) */
+.about-media {
+  grid-area: media;
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+
+.about-media-mask {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--ink);
+  opacity: 0;
+  clip-path: inset(8% 8% 8% 8% round 24px);
+  transition: clip-path var(--dur-slow) var(--ease-editorial), opacity var(--dur-slow) var(--ease-editorial);
+}
+.about[data-entered="true"] .about-media-mask,
+.about:focus-within .about-media-mask {
+  opacity: 1;
+  clip-path: inset(0% 0% 0% 0% round 24px);
+}
+
+.about-framing {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  transform-origin: 50% 50%;
+}
+
+.archive-poster,
+.archive-video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 177.778cqh);
+  height: max(100cqh, 56.25cqw);
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+.archive-poster {
+  object-fit: cover;
+  object-position: 50% 24%;
+  transition: opacity var(--dur-medium) var(--ease-editorial);
+}
+.archive-poster.playing {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-editorial);
+}
+.archive-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+/* Light edge vignette: keeps the archival frame legible, only the corners settle into the ground */
+.about-media-shade {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 88% at 50% 46%, transparent 62%, rgb(24 22 18 / .38) 100%),
+    linear-gradient(to top, rgb(var(--ink-rgb) / .62) 0%, transparent 34%);
+  transition: opacity var(--dur-medium) var(--ease-editorial);
+}
+
+/* Big play cover — shown while the recording is stopped */
+.about-play-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: var(--luminous);
+  background: rgb(var(--ink-rgb) / .28);
+  transition: opacity var(--dur-fast) var(--ease-out), visibility 0s linear 0s;
+}
+.about-play-disc {
+  display: grid;
+  place-items: center;
+  width: clamp(68px, 6vw, 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--gold);
+  box-shadow: 0 0 0 10px rgb(var(--gold-rgb) / .18), 0 18px 40px -12px rgb(0 0 0 / .6);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.about-play-disc svg {
+  width: 30px;
+  height: 30px;
+  margin-inline-start: 4px; /* optical centre of the triangle */
+}
+.about-play-label {
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-shadow: 0 1px 12px rgb(0 0 0 / .6);
+}
+.about-play-cover:active .about-play-disc { transform: scale(.96); }
+.about-media[data-waiting="true"] .about-play-disc { animation: about-play-wait 1.1s var(--ease-editorial) infinite alternate; }
+@keyframes about-play-wait { to { box-shadow: 0 0 0 18px rgb(var(--gold-rgb) / .08), 0 18px 40px -12px rgb(0 0 0 / .6); } }
+.about-media[data-playing="true"] .about-play-cover {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+}
+
+/* Control bar — always readable, like a normal player */
+.about-controls {
+  position: absolute;
+  z-index: 3;
+  inset: auto var(--space-2) var(--space-2) auto;
+  display: flex;
+  gap: 8px;
+}
+.about-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 14px 16px;
+  border: 1px solid rgb(var(--ivory-rgb) / .28);
+  border-radius: 999px;
+  color: var(--ivory);
+  background: rgb(var(--ink-rgb) / .72);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: border-color var(--dur-instant) var(--ease-out), color var(--dur-instant) var(--ease-out), background-color var(--dur-instant) var(--ease-out), transform var(--dur-instant) var(--ease-out);
+}
+.about-control svg { width: 18px; height: 18px; flex: none; }
+.about-control:active { transform: scale(.97); }
+
+.about-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: var(--space-2);
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--gold-line);
+}
+.about-caption-kicker {
+  color: var(--gold);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.about-caption-title {
+  color: var(--ivory);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  opacity: .86;
+}
+
+/* Biography Sheet (preserved intact) */
+.biography-sheet {
+  --sheet-width: 720px;
+  margin: 0 0 0 auto;
+  inset: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  max-width: 100%;
+  width: min(100%, var(--sheet-width));
+  max-height: none;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ivory);
+  color: var(--ink);
+  box-shadow: -40px 0 120px -30px rgb(0 0 0 / .6);
+}
+.biography-sheet[open] { animation: biography-open 480ms var(--ease-editorial) both; }
+.biography-sheet::backdrop { background: rgb(var(--ink-rgb) / .6); backdrop-filter: blur(2px); }
+.biography-sheet-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgb(var(--ink-rgb) / .12);
+  padding: 12px clamp(20px, 5vw, 42px);
+  background: rgb(var(--ivory-rgb) / .95);
+  backdrop-filter: blur(10px);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.biography-sheet-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(var(--ink-rgb) / .22);
+  border-radius: 50%;
+}
+.biography-sheet :focus-visible { outline-color: #6b581d; }
+.biography-content { padding: clamp(24px, 6vw, 64px) clamp(22px, 6vw, 64px); }
+.biography-content h2 { font: 600 clamp(42px, 6vw, 64px)/1.15 var(--font-display); }
+.biography-dates, .biography-date, .biography-source { font-size: var(--text-sm); color: #635426; }
+.biography-intro { margin: 22px 0 30px; font-size: var(--text-lg); line-height: 1.85; }
+.biography-timeline { list-style: none; padding: 0; margin: 0 0 25px; }
+.biography-timeline li { display: grid; grid-template-columns: 120px 1fr; gap: 15px; padding: 16px 0; border-block-start: 1px solid rgb(var(--ink-rgb) / .12); }
+.biography-timeline h3 { font-size: var(--text-base); margin: 0 0 3px; }
+.biography-channel { display: inline-flex; align-items: center; gap: 7px; margin-top: 13px; text-decoration: underline; }
+.biography-channel svg { width: 16px; }
+@keyframes biography-open { from { transform: translateX(100%); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .about-cta:hover { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+  .about-cta:hover .about-cta-arrow { background: var(--ink); color: var(--gold); transform: translateX(-4px); }
+  .about-play-cover:hover .about-play-disc { transform: scale(1.06); box-shadow: 0 0 0 14px rgb(var(--gold-rgb) / .22), 0 18px 40px -12px rgb(0 0 0 / .6); }
+  .about-control:hover { border-color: var(--gold-line); color: var(--gold-soft); background: rgb(var(--ink-rgb) / .86); }
+}
+
+/* Tablet: 768px - 1279px */
+@media (max-width: 1279px) and (min-width: 768px) {
+  .about {
+    padding-block: var(--section-pad) calc(var(--section-pad) * .75);
+  }
+  .about-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--space-5);
+  }
+  .about-block { font-size: var(--text-base); }
+  .about-lead { font-size: var(--text-lg); }
+}
+
+/* Mobile: <768px (video first, text below, parallax off) */
+@media (max-width: 767px) {
+  .about {
+    padding-block: var(--section-pad) calc(var(--section-pad) * .75);
+  }
+  .about-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "media" "copy";
+    gap: var(--space-4);
+  }
+  .about-media-mask {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-lg);
+  }
+  .about-copy {
+    max-width: 100%;
+  }
+  .about-control span { display: none; }
+  .about-control { padding-inline: 0; width: 44px; justify-content: center; }
+  .about-kicker { font-size: var(--text-sm); }
+  .about-kicker::before { width: 24px; }
+  .about-heading {
+    margin-top: 12px;
+  }
+  .about-blocks {
+    margin-top: var(--space-2);
+    gap: var(--space-2);
+  }
+  .about-block {
+    font-size: var(--text-base);
+    line-height: 1.85;
+  }
+  .about-lead {
+    font-size: var(--text-base);
+    line-height: 1.85;
+  }
+  .about-actions {
+    margin-top: var(--space-3);
+  }
+  .biography-timeline li { grid-template-columns: minmax(72px, 24%) 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-reveal,
+  .about-media-mask {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+  .about-word {
+    opacity: 1;
+    transition: none;
+  }
+}
+}
+
+/* The three pieces the scroll scene moves each frame get their own compositor layers only while the
+   section is on screen, so moving them never repaints the text or the video. */
+@layer components {
+  .about[data-entered="true"] :is(.about-copy, .about-media, .about-framing) { will-change: transform; }
+  @media (prefers-reduced-motion: reduce) { .about[data-entered="true"] :is(.about-copy, .about-media, .about-framing) { will-change: auto; } }
+}

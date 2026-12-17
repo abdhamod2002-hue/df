@@ -1,0 +1,231 @@
+/* About page (/about): the Sheikh on the dark ground of the homepage hero, then the
+   biography read on paper with a chapter list that follows the reader. */
+@layer components {
+  .ab-hero { padding: 120px 0 0; background: var(--surface-deep); overflow: hidden; }
+  .ab-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 4vw, 72px); align-items: end; }
+  .ab-hero-copy { padding-bottom: clamp(40px, 5vw, 80px); }
+  .ab-origin { margin: 14px 0 0; font-size: clamp(18px, 1.5vw, 22px); color: var(--accent); }
+  .ab-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(36px, 4vw, 56px) 0 0; border-top: 1px solid rgb(var(--ivory-rgb) / .16); }
+  .ab-facts div { padding: 20px 0 0; padding-inline-end: 16px; }
+  .ab-facts div + div { padding-inline-start: 16px; border-inline-start: 1px solid rgb(var(--ivory-rgb) / .12); }
+  .ab-facts dt { order: 2; font-size: var(--text-sm); line-height: 1.6; color: var(--text-on-dark-muted); }
+  .ab-facts div { display: flex; flex-direction: column; gap: 6px; }
+  .ab-facts dd { order: 1; margin: 0; font: 600 clamp(26px, 2.4vw, 36px)/1.1 var(--font-display); color: var(--text-on-dark); font-variant-numeric: tabular-nums; }
+  /* The photograph stands on a black ground of its own; a soft fade lets it settle into the band. */
+  .ab-portrait { margin: 0; align-self: end; justify-self: center; width: min(100%, 520px); }
+  .ab-portrait img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to left, transparent, #000 10%, #000 90%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to left, transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
+
+  .ab-room { margin-top: -1px; }
+  .ab-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(40px, 6vw, 112px); align-items: start; }
+  .ab-toc { position: sticky; top: 112px; }
+  .ab-toc p { margin: 0 0 12px; font-size: var(--text-sm); font-weight: 600; color: var(--text-on-paper-muted); }
+  .ab-toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; border-inline-start: 1px solid rgb(var(--ink-rgb) / .12); }
+  .ab-toc a {
+    display: flex; align-items: center; gap: 12px; min-height: 44px; margin-inline-start: -1px; padding-inline: 16px 8px;
+    border-inline-start: 2px solid transparent; color: var(--text-on-paper-muted); font-size: var(--text-base); text-decoration: none; transition: color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+  }
+  .ab-toc-num { font-size: var(--text-xs); opacity: .7; font-variant-numeric: tabular-nums; }
+  .ab-toc a[aria-current="true"] { color: var(--text-on-paper); font-weight: 600; border-inline-start-color: var(--text-on-paper); }
+
+  .ab-article { max-width: 72ch; }
+  .ab-chapter { scroll-margin-top: 110px; }
+  .ab-chapter + .ab-chapter { margin-top: clamp(64px, 7vw, 104px); }
+  .ab-chapter-head { display: grid; gap: 8px; margin-bottom: 24px; }
+  .ab-year { font-size: var(--text-sm); font-weight: 600; color: var(--gold-deep, #7c6520); font-variant-numeric: tabular-nums; }
+  .ab-chapter h2 { margin: 0; font: 600 clamp(30px, 3vw, 44px)/1.3 var(--font-display); color: var(--text-on-paper); }
+  .ab-chapter p { margin: 0; font-size: clamp(17px, 1.25vw, 19px); line-height: 2; color: var(--text-on-paper-soft); text-wrap: pretty; }
+  .ab-chapter p + p { margin-top: 1.1em; }
+  .ab-chapter .ab-lead { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.85; color: var(--text-on-paper); }
+
+  .ab-figure { margin: 36px 0 0; }
+  .ab-figure img { display: block; width: 100%; height: auto; border-radius: 20px; }
+  .ab-figure-wide { margin: 0 0 32px; }
+  .ab-figure-wide img { aspect-ratio: 1180 / 372; object-fit: cover; }
+
+  .ab-works-title { margin: 40px 0 12px; font-size: var(--text-lg); font-weight: 600; }
+  .ab-works { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: 36px; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgb(var(--ink-rgb) / .12); }
+  .ab-works li { border-bottom: 1px solid rgb(var(--ink-rgb) / .12); }
+  .ab-works a, .ab-work-plain { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; font-size: var(--text-lg); color: var(--text-on-paper); text-decoration: none; }
+  .ab-works a { height: 100%; padding-block: 14px; font-size: var(--text-base); line-height: 1.65; font-weight: 500; }
+  .ab-works a span { flex: 1; }
+  .ab-works img { flex: none; width: 46px; height: 66px; object-fit: contain; filter: drop-shadow(0 3px 3px rgb(var(--ink-rgb) / .16)); }
+  .ab-topic { margin: 36px 0 10px; font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; color: var(--gold-deep, #7c6520); }
+  .ab-work-plain { font-size: var(--text-base); color: var(--text-on-paper-soft); }
+  .ab-works a svg { width: 18px; height: 18px; flex: none; color: var(--text-on-paper-muted); transition: transform var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial); }
+  .ab-works a:focus-visible, .ab-next-card:focus-visible, .ab-toc a:focus-visible { outline: 2px solid var(--gold-deep, #7c6520); outline-offset: 3px; }
+  .ab-text-link { display: inline-block; margin-top: 20px; color: var(--gold-deep, #7c6520); font-weight: 600; text-underline-offset: 5px; }
+
+  .ab-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(72px, 8vw, 112px); }
+  .ab-next-card {
+    position: relative; display: grid; gap: 6px; min-height: 150px; align-content: end; padding: 22px; border-radius: 18px;
+    background: #fcfbf8; border: 1px solid rgb(var(--ink-rgb) / .06); color: var(--text-on-paper); text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
+  }
+  .ab-next-card strong { font-size: var(--text-lg); }
+  .ab-next-card span { font-size: var(--text-sm); color: var(--text-on-paper-muted); transition: color var(--dur-fast) var(--ease-editorial); }
+  .ab-next-card svg { position: absolute; top: 22px; inset-inline-end: 22px; width: 20px; height: 20px; }
+  @media (hover: hover) and (pointer: fine) {
+    .ab-toc a:hover { color: var(--text-on-paper); }
+    .ab-works a:hover svg { transform: translateX(-4px); color: var(--text-on-paper); }
+    .ab-next-card:hover { background: var(--surface-base); color: var(--text-on-dark); }
+    .ab-next-card:hover span { color: var(--text-on-dark-muted); }
+  }
+
+  @media (max-width: 1023px) {
+    .ab-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+    .ab-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ab-facts div:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; }
+    .ab-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .ab-toc { position: static; margin-bottom: 40px; }
+    .ab-toc ol { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; border: 0; margin-inline: -24px; padding: 2px 24px; scrollbar-width: none; }
+    .ab-toc ol::-webkit-scrollbar { display: none; }
+    .ab-toc a { white-space: nowrap; min-height: 40px; margin: 0; padding-inline: 16px; border: 1px solid rgb(var(--ink-rgb) / .16); border-radius: 999px; }
+    .ab-toc a[aria-current="true"] { background: var(--text-on-paper); color: var(--paper); border-color: var(--text-on-paper); }
+    .ab-toc-num { display: none; }
+  }
+  @media (max-width: 767px) {
+    .ab-hero { padding-top: 100px; }
+    .ab-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .ab-hero-copy { padding-bottom: 8px; }
+    .ab-portrait { width: min(82%, 360px); order: -1; margin-top: 12px; }
+    .ab-facts div { padding-top: 16px; }
+    .ab-toc { position: sticky; top: 76px; z-index: 5; margin-inline: -18px; padding: 10px 18px; background: var(--paper); }
+    .ab-chapter { scroll-margin-top: 158px; }
+    .ab-toc p { display: none; }
+    .ab-toc ol { margin-inline: -18px; padding-inline: 18px; }
+    .ab-next { grid-template-columns: minmax(0, 1fr); }
+    .ab-next-card { min-height: 112px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ab-toc a, .ab-works a svg, .ab-next-card { transition: none; } }
+}
+
+/* Unlayered, like the other page titles: the global h1 rule is unlayered. */
+.ab-hero h1 { margin: 16px 0 0; font: 600 clamp(40px, 5vw, 76px)/1.2 var(--font-display); color: var(--text-on-dark); text-shadow: none; text-wrap: balance; }
+
+/* --------------------------------------------------------------------------
+   Reading scale, photographs and motion.
+   -------------------------------------------------------------------------- */
+@layer components {
+  .ab-article { max-width: none; }
+  .ab-chapter > p, .ab-chapter-head, .ab-works-title, .ab-text-link { max-width: 66ch; }
+  .ab-chapter p { font-size: clamp(18px, 1.4vw, 21px); line-height: 2.05; color: var(--text-on-paper); }
+  .ab-chapter .ab-lead { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.9; font-weight: 500; }
+  .ab-chapter h2 { font-size: clamp(34px, 3.6vw, 54px); }
+  .ab-year { font-size: var(--text-base); letter-spacing: .02em; }
+  .ab-toc a { font-size: var(--text-base); }
+
+  /* The two photographs sit wider than the text column. */
+  .ab-figure { margin: 44px 0 0; overflow: hidden; border-radius: 24px; background: var(--surface-deep); }
+  .ab-figure img { border-radius: 0; }
+  .ab-figure-wide { margin: 8px 0 40px; }
+  .ab-figure-wide img { aspect-ratio: 2.35 / 1; object-fit: cover; object-position: 50% 38%; }
+  .ab-figure-frame { position: relative; overflow: visible; background: none; margin-top: 56px; max-width: 760px; }
+  .ab-figure-frame::before {
+    content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--accent); border-radius: 26px; pointer-events: none;
+  }
+  .ab-figure-frame img { position: relative; border-radius: 24px; aspect-ratio: 722 / 522; object-fit: cover; }
+
+  .ab-lakab { margin: 48px 0 8px; padding: 36px 0; border-block: 1px solid rgb(var(--ink-rgb) / .14); text-align: center; }
+  .ab-lakab p { margin: 0; font-size: var(--text-lg); color: var(--text-on-paper-muted); }
+  .ab-lakab strong { display: block; margin-top: 6px; font: 600 clamp(40px, 5.4vw, 84px)/1.25 var(--font-display); color: var(--gold-deep, #7c6520); text-wrap: balance; }
+
+  /* Hero: everything enters once, in reading order; the portrait rises out of the dark. */
+  @keyframes ab-portrait-in {
+    from { opacity: 0; transform: translateY(40px) scale(1.04); clip-path: inset(18% 0 0 0 round 24px); }
+    to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 0); }
+  }
+  .ab-portrait img { animation: ab-portrait-in .8s var(--ease-out) .1s both; }
+
+
+  @media (max-width: 767px) {
+    .ab-chapter p { font-size: var(--text-lg); }
+    .ab-chapter .ab-lead { font-size: var(--text-lg); }
+    .ab-figure-wide img { aspect-ratio: 4 / 3; }
+    .ab-figure-frame::before { inset: 10px -8px -10px 8px; }
+    .ab-lakab { padding: 28px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ab-portrait img { animation: none; }
+  }
+}
+
+/* Pre-reveal images wait slightly enlarged; clip so they never widen the page (200% zoom check). clip, not hidden, keeps the sticky contents list working. */
+@layer components { .store.ab { overflow-x: clip; } }
+
+/* About · second photograph and the closing doors (refactoring-ui: align, one system; no offset frame). */
+@layer components {
+  .ab-figure-frame::before { content: none; }
+  .ab-figure-frame img { outline: 1px solid rgb(var(--ink-rgb) / .08); outline-offset: -1px; }
+
+  .ab-next { display: block; margin-top: clamp(72px, 8vw, 112px); padding-top: 40px; border-top: 1px solid rgb(var(--ink-rgb) / .12); }
+  .ab-next-title { margin: 0 0 24px; font: 600 clamp(26px, 2.4vw, 34px)/1.3 var(--font-display); color: var(--text-on-paper); }
+  .ab-next-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .ab-next-card {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr;
+    gap: 14px 12px; align-items: center; min-height: 0; padding: 8px 8px 18px; border-radius: 22px; align-content: start;
+  }
+  .ab-next-media { grid-column: 1 / -1; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 15px; background: var(--surface-base); }
+  .ab-next-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease-editorial); }
+  .ab-next-copy { display: grid; gap: 4px; padding-inline-start: 10px; }
+  .ab-next-copy strong { font-size: var(--text-lg); }
+  .ab-next-copy span { font-size: var(--text-sm); color: var(--text-on-paper-muted); transition: color var(--dur-fast) var(--ease-editorial); }
+  .ab-next-card .ab-next-go {
+    display: grid; place-items: center; width: 40px; height: 40px; margin-inline-end: 8px; border-radius: 50%;
+    border: 1px solid rgb(var(--ink-rgb) / .14); color: var(--gold-deep, #7c6520);
+    transition: background-color var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial), transform var(--dur-fast) var(--ease-editorial);
+  }
+  .ab-next-card .ab-next-go svg { position: static; width: 18px; height: 18px; }
+  .ab-next-card:active { transform: scale(.985); }
+  @media (hover: hover) and (pointer: fine) {
+    .ab-next-card:hover { background: #fff; color: var(--text-on-paper); }
+    .ab-next-card:hover .ab-next-copy span { color: var(--text-on-paper-muted); }
+    .ab-next-card:hover .ab-next-media img { transform: scale(1.03); }
+    .ab-next-card:hover .ab-next-go { background: var(--surface-base); color: var(--accent); transform: translateX(-3px); }
+  }
+  @media (max-width: 900px) {
+    .ab-next-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .ab-next-card { grid-template-columns: 112px minmax(0, 1fr) auto; grid-template-rows: auto; padding: 8px; min-height: 0; }
+    .ab-next-media { grid-column: auto; aspect-ratio: 1; border-radius: 14px; }
+    .ab-next-copy { padding-inline-start: 4px; }
+  }
+}
+
+/* The chapter's two photographs as one set: the same column as the text, the same corners, the same
+   warm grade and the same caption line. The panorama keeps its own proportions (never enlarged). */
+@layer components {
+  .ab-figure, .ab-figure-wide, .ab-figure-frame { font-size: clamp(17px, 1.25vw, 19px); max-width: 66ch; margin: 24px 0 0; overflow: visible; background: none; border-radius: 0; }
+  .ab-figure-wide { margin: 24px 0 40px; max-width: 100%; }
+  .ab-figure img, .ab-figure-wide img, .ab-figure-frame img {
+    width: 100%; height: auto; border-radius: 20px; outline: 1px solid rgb(var(--ink-rgb) / .08); outline-offset: -1px;
+    filter: saturate(.86) sepia(.08) contrast(.98); animation: none;
+  }
+  .ab-figure-wide img { aspect-ratio: 1180 / 372; object-position: 50% 50%; }
+  .ab-figure-frame img { aspect-ratio: 722 / 522; object-position: center; }
+  .ab-figure figcaption { margin-top: 12px; font-size: var(--text-sm); color: var(--text-on-paper-muted); }
+  @media (max-width: 767px) { .ab-figure-wide img { aspect-ratio: 1180 / 372; } }
+}
+
+/* Phones: the name and the short facts come first, the photograph follows (no 400px wait for the title). */
+@layer components {
+  @media (max-width: 767px) {
+    .ab-portrait { order: 0; width: min(78%, 320px); margin-top: 20px; }
+  }
+}
+
+/* About · text and photographs rise into place once as they are reached (restored by request, faster:
+   0.5s for text, 0.7s for photographs — the reading never waits). Script adds .ab-motion; without it all shows. */
+@layer components {
+  .ab-motion .ab-reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease-editorial), transform .5s var(--ease-editorial); }
+  .ab-motion .ab-reveal.is-in { opacity: 1; transform: none; }
+  .ab-motion .ab-figure.ab-reveal { transform: none; clip-path: inset(6% 4% 6% 4% round 20px); transition: clip-path .7s var(--ease-editorial), opacity var(--dur-medium) var(--ease-editorial); }
+  .ab-motion .ab-figure.ab-reveal.is-in { clip-path: inset(0 0 -40px 0 round 20px); }
+  .ab-motion .ab-figure.ab-reveal img { transform: scale(1.06); transition: transform .9s var(--ease-editorial); }
+  .ab-motion .ab-figure.ab-reveal.is-in img { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .ab-motion .ab-reveal, .ab-motion .ab-figure.ab-reveal, .ab-motion .ab-figure.ab-reveal img { opacity: 1; transform: none; clip-path: none; transition: none; }
+  }
+}
+
+/* The title closes the life story, then «تابع في الأرشيف» follows with its own rule above it. */
+.ab-lakab-finale { margin: 72px 0 0; border-bottom: 0; padding-bottom: 8px; }
+@media (max-width: 767px) { .ab-lakab-finale { margin-top: 48px; } }

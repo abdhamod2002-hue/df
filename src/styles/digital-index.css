@@ -1,0 +1,165 @@
+@layer components {
+  .digital-index {
+    position: relative;
+    z-index: 5;
+    isolation: isolate;
+    scroll-margin-top: 88px;
+    background: linear-gradient(var(--surface-deep) 75%, var(--surface-contact));
+    color: var(--text-on-dark);
+    padding-block: calc(var(--section-pad) * .45);
+  }
+
+  .digital-index-room {
+    width: var(--shell);
+    margin-inline: auto;
+  }
+
+  #digital-index-title {
+    margin: 0 0 clamp(20px, 2.5vw, 36px);
+    font: var(--weight-bold) var(--text-h2)/var(--leading-heading) var(--font-display);
+  }
+
+  .digital-index-list {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .digital-index-row {
+    --index-offset: 0px;
+    --index-paper: var(--paper-warm);
+    position: relative;
+    color: var(--text-on-paper);
+    color-scheme: light;
+  }
+
+  .digital-index-row:nth-child(2) {
+    --index-paper: var(--paper);
+  }
+
+  .digital-index-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 360px;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--index-paper);
+  }
+
+  .digital-index-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 24px;
+    padding: clamp(24px, 2.6vw, 44px);
+  }
+
+  .digital-index-copy h3 {
+    margin: 0;
+    font: var(--weight-medium) var(--text-xl)/var(--leading-heading) var(--font-display);
+  }
+
+  .digital-index-details {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+    max-inline-size: 34ch;
+  }
+
+  .digital-index-details p {
+    margin: 0;
+    color: var(--text-on-paper-soft);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+  }
+
+  .digital-index-media {
+    position: relative;
+    min-height: 0;
+    background: var(--surface-raised);
+  }
+
+  .digital-index-photo {
+    object-fit: cover;
+  }
+
+  .digital-index-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 44px;
+    padding-inline: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--hairline-paper);
+    color: var(--accent-on-paper);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .digital-index-link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (hover: hover) and (pointer: fine) { .digital-index-link:hover {
+    background: var(--text-on-paper);
+    color: var(--paper);
+  } }
+
+  .digital-index-link:focus-visible {
+    outline: 2px solid var(--accent-on-paper);
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 768px) and (min-height: 540px) and (prefers-reduced-motion: no-preference) {
+    .digital-index-list {
+      --index-top: 88px;
+      --index-peek: clamp(70px, 10svh, 112px);
+      --index-height: min(60svh, calc(100svh - var(--index-top) - 24px), 520px);
+      gap: 0;
+    }
+
+    .digital-index-row {
+      position: sticky;
+      top: calc(var(--index-top) + var(--index-offset));
+    }
+
+    .digital-index-row:nth-child(2) {
+      --index-offset: var(--index-peek);
+    }
+
+    .digital-index-row:nth-child(3) {
+      --index-offset: calc(2 * var(--index-peek));
+    }
+
+    .digital-index-panel {
+      /* Align the bottom edges when the stack releases into the next section. */
+      min-height: calc(var(--index-height) - var(--index-offset));
+    }
+
+    .digital-index-row:has(:focus-visible) {
+      z-index: 1;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .digital-index-panel {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    .digital-index-media {
+      grid-row: 1;
+      aspect-ratio: 4 / 3;
+    }
+  }
+}
+
+@layer components {
+  .digital-index-heading-link { color: inherit; text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) { .digital-index-heading-link:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; } }
+}
